@@ -1,22 +1,17 @@
 ﻿using gymmanagement.DAL.Date.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace gymmanagement.DAL.Date.configuration
 {
     internal class GymUserConfigurations<T> : IEntityTypeConfiguration<T> where T : GymUser
     {
-        public void Configure(EntityTypeBuilder<T> builder)
+        public virtual void Configure(EntityTypeBuilder<T> builder)
         {
-            builder.Property(x => x.Name).HasMaxLength(maxLength: 50)
+            builder.Property(x => x.Name).HasMaxLength(50)
                 .HasColumnType("varchar");
 
-            builder.Property(x => x.Email).HasMaxLength(maxLength: 100)
+            builder.Property(x => x.Email).HasMaxLength(100)
                .HasColumnType("varchar");
 
             builder.HasIndex(x => x.Email).IsUnique();
@@ -25,19 +20,18 @@ namespace gymmanagement.DAL.Date.configuration
 
             builder.ToTable(tb =>
             {
-                tb.HasCheckConstraint(name: "EmailCheck", sql: " Email like'_%@_%._%'");
-                tb.HasCheckConstraint(name: "phoneCheck", sql: "phone like '010% ' or  phone like '011%'or  phone like '012%'");
-
+                tb.HasCheckConstraint(name: "EmailCheck", sql: "Email LIKE '%_@_%._%'");
+                tb.HasCheckConstraint(name: "phoneCheck", sql: "Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%'");
             });
 
             builder.OwnsOne(x => x.Adress, a =>
             {
-                a.Property(x => x.Street).HasColumnName(name: " Street").HasColumnType(typeName: "varchar").HasMaxLength(maxLength: 30);
-                a.Property(x => x.City).HasColumnName(name: " City").HasColumnType(typeName: "varchar").HasMaxLength(maxLength: 30);
-
+                a.Property(x => x.Street).HasColumnName("Street").HasColumnType("varchar").HasMaxLength(30);
+                a.Property(x => x.City).HasColumnName("City").HasColumnType("varchar").HasMaxLength(30);
+                a.Property(x => x.Country).HasColumnName("Country").HasColumnType("varchar").HasMaxLength(30).HasDefaultValue("Egypt");
+                a.Property(x => x.PostalCode).HasColumnName("PostalCode").HasDefaultValue(0);
+                a.Property(x => x.BuildingNumber).HasColumnName("BuildingNumber").HasDefaultValue(0);
             });
-            
-            
         }
     }
 }

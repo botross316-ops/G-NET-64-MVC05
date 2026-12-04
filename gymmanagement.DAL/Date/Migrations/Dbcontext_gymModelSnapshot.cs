@@ -158,7 +158,7 @@ namespace gymmanagement.DAL.Migrations
                     b.Property<DateTime>("CreateAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateOnly>("DateofBirth")
+                    b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("date");
 
                     b.Property<string>("Email")
@@ -197,9 +197,9 @@ namespace gymmanagement.DAL.Migrations
 
                     b.ToTable("Member", t =>
                         {
-                            t.HasCheckConstraint("EmailCheck", " Email like'_%@_%._%'");
+                            t.HasCheckConstraint("EmailCheck", "Email LIKE '%_@_%._%'");
 
-                            t.HasCheckConstraint("phoneCheck", "phone like '010% ' or  phone like '011%'or  phone like '012%'");
+                            t.HasCheckConstraint("phoneCheck", "Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%'");
                         });
                 });
 
@@ -296,7 +296,7 @@ namespace gymmanagement.DAL.Migrations
                     b.Property<DateTime>("CreateAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateOnly>("DateofBirth")
+                    b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("date");
 
                     b.Property<string>("Email")
@@ -316,6 +316,9 @@ namespace gymmanagement.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("Photo")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Specialties")
                         .HasColumnType("int");
 
@@ -332,10 +335,10 @@ namespace gymmanagement.DAL.Migrations
 
                     b.ToTable("Ttrainers", t =>
                         {
-                            t.HasCheckConstraint("EmailCheck", " Email like'_%@_%._%'")
+                            t.HasCheckConstraint("EmailCheck", "Email LIKE '%_@_%._%'")
                                 .HasName("EmailCheck1");
 
-                            t.HasCheckConstraint("phoneCheck", "phone like '010% ' or  phone like '011%'or  phone like '012%'")
+                            t.HasCheckConstraint("phoneCheck", "Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%'")
                                 .HasName("phoneCheck1");
                         });
                 });
@@ -416,19 +419,36 @@ namespace gymmanagement.DAL.Migrations
                                 .HasColumnType("int");
 
                             b1.Property<int>("BuildingNumber")
-                                .HasColumnType("int");
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(0)
+                                .HasColumnName("BuildingNumber");
 
                             b1.Property<string>("City")
                                 .IsRequired()
                                 .HasMaxLength(30)
                                 .HasColumnType("varchar")
-                                .HasColumnName(" City");
+                                .HasColumnName("City");
+
+                            b1.Property<string>("Country")
+                                .IsRequired()
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(30)
+                                .HasColumnType("varchar")
+                                .HasDefaultValue("Egypt")
+                                .HasColumnName("Country");
+
+                            b1.Property<int>("PostalCode")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(0)
+                                .HasColumnName("PostalCode");
 
                             b1.Property<string>("Street")
                                 .IsRequired()
                                 .HasMaxLength(30)
                                 .HasColumnType("varchar")
-                                .HasColumnName(" Street");
+                                .HasColumnName("Street");
 
                             b1.HasKey("MemberId");
 
@@ -488,19 +508,36 @@ namespace gymmanagement.DAL.Migrations
                                 .HasColumnType("int");
 
                             b1.Property<int>("BuildingNumber")
-                                .HasColumnType("int");
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(0)
+                                .HasColumnName("BuildingNumber");
 
                             b1.Property<string>("City")
                                 .IsRequired()
                                 .HasMaxLength(30)
                                 .HasColumnType("varchar")
-                                .HasColumnName(" City");
+                                .HasColumnName("City");
+
+                            b1.Property<string>("Country")
+                                .IsRequired()
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(30)
+                                .HasColumnType("varchar")
+                                .HasDefaultValue("Egypt")
+                                .HasColumnName("Country");
+
+                            b1.Property<int>("PostalCode")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .HasDefaultValue(0)
+                                .HasColumnName("PostalCode");
 
                             b1.Property<string>("Street")
                                 .IsRequired()
                                 .HasMaxLength(30)
                                 .HasColumnType("varchar")
-                                .HasColumnName(" Street");
+                                .HasColumnName("Street");
 
                             b1.HasKey("TrainerId");
 

@@ -8,7 +8,7 @@ namespace gymmanagement.DAL.Date.Models
 {
     public class Member: GymUser
     {
-        public string? Photo { get; set; }
+        
         public DateTime? UpdateAt { get; set; }
 
         #region Relationshaips

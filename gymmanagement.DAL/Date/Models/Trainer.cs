@@ -11,6 +11,8 @@ namespace gymmanagement.DAL.Date.Models
     {
         public Specialties Specialties { get; set; }
 
+        public string? Photo { get; set; }
+
         //HireDate = DateTime CreateAt froom Base_Entity
 
         #region Relationshaips

@@ -17,13 +17,19 @@ public partial class Program
         builder.Services.AddControllersWithViews();
         builder.Services.AddDbContext<Dbcontext_gym>(optoin=>
         {
-            optoin.UseSqlServer( builder.Configuration.GetConnectionString("DefaulConnection"));
+            optoin.UseSqlServer( builder.Configuration.GetConnectionString("DefaultConnection"));
         });
-
+        
 
         builder.Services.AddScoped(typeof(IGenericRepository<>), typeof( GenericRepository<>));
 
         builder.Services.AddScoped<MemberServices>();
+        builder.Services.AddScoped<ITrainerServices, TrainerServices>();
+        builder.Services.AddScoped<IMemberServices, MemberServices>();
+        builder.Services.AddScoped<
+     gymmanagement.DAL.Repository.Interface.IUnitOfWork,
+     gymmanagement.DAL.Repository.Class.UnitOfWork>();
+
 
         var app = builder.Build();
 
